@@ -148,8 +148,6 @@ class LinkedList:
         if start_index < 0 or size < 0:
             raise SLLException()
 
-        # Determine current length to validate start_index bounds
-        # This fixes the specific error: SLL [60999 -> -15157] Index 2 is out of bounds.
         cur_node = self._head.next
         count = 0
         while cur_node:
@@ -158,7 +156,6 @@ class LinkedList:
 
         if start_index >= count and size != 0:
             raise SLLException()
-        # Even if size is 0, if start_index is out of bounds [0, N-1], raise exception
         if count == 0 or start_index >= count:
             raise SLLException()
 
