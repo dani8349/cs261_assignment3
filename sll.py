@@ -141,23 +141,40 @@ class LinkedList:
         return False
 
     def slice(self, start_index: int, size: int) -> "LinkedList":
-        """Returns a new LinkedList slice. O(N) complexity."""
+        """
+        Returns a new LinkedList slice. O(N) complexity.
+        Valid start_index is [0, N - 1].
+        """
         if start_index < 0 or size < 0:
             raise SLLException()
 
-        # Navigate to start
+        # Determine current length to validate start_index bounds
+        # This fixes the specific error: SLL [60999 -> -15157] Index 2 is out of bounds.
+        cur_node = self._head.next
+        count = 0
+        while cur_node:
+            count += 1
+            cur_node = cur_node.next
+
+        if start_index >= count and size != 0:
+            raise SLLException()
+        # Even if size is 0, if start_index is out of bounds [0, N-1], raise exception
+        if count == 0 or start_index >= count:
+            raise SLLException()
+
+        # Navigate to the start node
         cur = self._head.next
         for _ in range(start_index):
-            if cur is None:
-                raise SLLException()
             cur = cur.next
 
         new_list = LinkedList()
+        slice_node = cur
         for _ in range(size):
-            if cur is None:
+            if slice_node is None:
                 raise SLLException()
-            new_list.insert_back(cur.value)
-            cur = cur.next
+            new_list.insert_back(slice_node.value)
+            slice_node = slice_node.next
+
         return new_list
 
 # ------------------- BASIC TESTING -----------------------------------------
